@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Materiais</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CONTROLE INTERNO</p>
+        <h1>Controle de Materiais</h1>
+        <p class="subtitle">Registro e acompanhamento de retirada de materiais.</p>
+      </div>
+      <button id="btnAtualizar" class="btn secondary">Atualizar</button>
+    </header>
+
+    <section class="card">
+      <h2>Nova retirada</h2>
+
+      <form id="formRetirada">
+        <div class="grid">
+          <div class="field field-wide">
+            <label for="descricao">Descrição do material</label>
+            <input
+              id="descricao"
+              type="text"
+              maxlength="180"
+              placeholder="Ex.: Cabo de rede CAT6"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="quantidade">Quantidade</label>
+            <input
+              id="quantidade"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="1"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="local">Local</label>
+            <input
+              id="local"
+              type="text"
+              maxlength="120"
+              placeholder="Ex.: Loja / Almoxarifado"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="data">Data</label>
+            <input id="data" type="date" required>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="submit">Registrar retirada</button>
+          <span id="mensagem" class="mensagem"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="summary-grid">
+      <article class="stat">
+        <span>Registros</span>
+        <strong id="totalRegistros">0</strong>
+      </article>
+
+      <article class="stat">
+        <span>Itens retirados</span>
+        <strong id="totalItens">0</strong>
+      </article>
+
+      <article class="stat">
+        <span>Materiais diferentes</span>
+        <strong id="totalMateriais">0</strong>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Histórico de retiradas</h2>
+          <p>Dados armazenados na planilha do Google Sheets vinculada ao sistema.</p>
+        </div>
+
+        <input
+          id="busca"
+          class="search"
+          type="search"
+          placeholder="Pesquisar material ou local..."
+        >
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Material</th>
+              <th>Qtd.</th>
+              <th>Local</th>
+              <th>Data</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tabelaRetiradas">
+            <tr>
+              <td colspan="5" class="empty">Carregando...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>

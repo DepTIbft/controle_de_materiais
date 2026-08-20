@@ -1,0 +1,9 @@
+{
+  "name": "controle-materiais-planilha-especifica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Controle de materiais com Google Sheets específico",
+  "engines": {
+    "node": "22.x"
+  }
+}

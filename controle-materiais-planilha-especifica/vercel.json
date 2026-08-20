@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/retiradas",
+      "destination": "/api/retiradas.js"
+    }
+  ]
+}
